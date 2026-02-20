@@ -164,9 +164,40 @@ class EkMultiField(_EkLayerHelperFuncsMixin):
             raise AttributeError(f"Subfield {item} not found")
         return value
 
+    def __str__(self):
+        return str(self.value) if self.value is not None else ""
+
     def __repr__(self):
         value = f": {self.value}" if self.value else ""
         return f"<EkMultiField {self.field_name}{value}>"
+
+    def __int__(self):
+        return int(self.value)
+
+    def __float__(self):
+        return float(self.value)
+
+    def __bool__(self):
+        return bool(self.value) if self.value is not None else False
+
+    def __eq__(self, other):
+        if isinstance(other, EkMultiField):
+            return self.value == other.value
+        return self.value == other
+
+    def __ne__(self, other):
+        return not self.__eq__(other)
+
+    def __hash__(self):
+        return hash(self.value)
+
+    def __lt__(self, other):
+        sv = str(self.value) if self.value is not None else ""
+        ov = str(other.value) if isinstance(other, EkMultiField) else str(other) if other is not None else ""
+        return sv < ov
+
+    def __contains__(self, item):
+        return item in str(self.value or "")
 
     def __dir__(self) -> typing.Iterable[str]:
         return dir(type(self)) + self.subfields
