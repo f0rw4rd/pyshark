@@ -1,10 +1,10 @@
 # ============================================================================
-# pyshark-oida — patched pyshark fork, repackaged for the OIDA project.
+# oida-pyshark — patched pyshark fork, repackaged for the OIDA project.
 #
 # This is the SAME code as upstream pyshark (https://github.com/KimiNewt/pyshark)
 # plus a few EK/tshark-4.6 fixes carried on the `ek-fixes` branch. Only the
-# DISTRIBUTION name changes: it installs as `pyshark-oida` but still imports as
-# `pyshark`, so dependents just declare `pyshark-oida` and keep `import pyshark`.
+# DISTRIBUTION name changes: it installs as `oida-pyshark` but still imports as
+# `pyshark`, so dependents just declare `oida-pyshark` and keep `import pyshark`.
 #
 # Why it exists: PyPI rejects direct-URL (git+https) dependencies, so OIDA's
 # `pcap` extra cannot depend on the git fork and still be published to PyPI.
@@ -18,7 +18,7 @@ requires = ["setuptools>=61.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "pyshark-oida"
+name = "oida-pyshark"
 version = "0.6.1.post1"
 description = "Patched pyshark fork maintained for OIDA (imports as `pyshark`). Python wrapper for tshark, parsing packets with Wireshark dissectors."
 readme = "README.txt"

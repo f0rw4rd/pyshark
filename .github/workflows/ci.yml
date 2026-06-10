@@ -1,5 +1,5 @@
 # ============================================================================
-# CI Pipeline — pyshark-oida
+# CI Pipeline — oida-pyshark
 # ============================================================================
 #
 # Security hardening (mirrors the OIDA/hartip template):
@@ -10,7 +10,7 @@
 #   - persist-credentials: false on checkout (don't leak GITHUB_TOKEN)
 #   - Concurrency cancels redundant runs
 #
-# This is intentionally LIGHTER than a first-party project's CI: pyshark-oida
+# This is intentionally LIGHTER than a first-party project's CI: oida-pyshark
 # repackages upstream third-party code we do not style-own, so there are no
 # ruff/format/bandit gates here — only that the package BUILDS, passes
 # `twine check`, and imports cleanly. The package builds from ./src.
@@ -52,7 +52,8 @@ jobs:
           python-version: "3.12"
 
       - name: Install build tooling
-        run: pip install --only-binary :all: build twine
+        run: |
+          pip install --only-binary :all: build twine
 
       - name: Build sdist + wheel (from ./src)
         run: python -m build src --outdir dist
@@ -99,4 +100,4 @@ jobs:
       - name: Import pyshark (no tshark required)
         run: |
           python -c "import pyshark; print('pyshark imports OK from', pyshark.__file__)"
-          python -c "import importlib.metadata as m; print('distribution:', 'pyshark-oida', m.version('pyshark-oida'))"
+          python -c "import importlib.metadata as m; print('distribution:', 'oida-pyshark', m.version('oida-pyshark'))"
