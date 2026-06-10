@@ -20,8 +20,9 @@ name: CI
 
 on:
   push:
-    branches: [ek-fixes, pyshark-oida-dist]
+    branches: [main]
   pull_request:
+    branches: [main]
   workflow_call:       # Reusable by release.yml as a gate
 
 permissions: {}
